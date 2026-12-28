@@ -73,12 +73,21 @@ const App = () => {
           setNewNumber('')
           notify(`Updated ${existing.name}'s number`)
         })
-        .catch(() => {
-          setPersons((currentPersons) =>
-            currentPersons.filter((person) => person.id !== existing.id)
-          )
+        .catch((error) => {
+          if (error.response?.status === 404) {
+            setPersons((currentPersons) =>
+              currentPersons.filter((person) => person.id !== existing.id)
+            )
+            notify(
+              `Information of ${existing.name} has already been removed from server`,
+              'error'
+            )
+            return
+          }
+
           notify(
-            `Information of ${existing.name} has already been removed from server`,
+            error.response?.data?.error ||
+              `Failed to update ${existing.name}`,
             'error'
           )
         })
@@ -94,8 +103,11 @@ const App = () => {
         setNewNumber('')
         notify(`Added ${createdPerson.name}`)
       })
-      .catch(() => {
-        notify(`Failed to add ${name}`, 'error')
+      .catch((error) => {
+        notify(
+          error.response?.data?.error || `Failed to add ${name}`,
+          'error'
+        )
       })
   }
 
@@ -118,12 +130,21 @@ const App = () => {
         )
         notify(`Deleted ${person.name}`)
       })
-      .catch(() => {
-        setPersons((currentPersons) =>
-          currentPersons.filter((item) => item.id !== id)
-        )
+      .catch((error) => {
+        if (error.response?.status === 404) {
+          setPersons((currentPersons) =>
+            currentPersons.filter((item) => item.id !== id)
+          )
+          notify(
+            `Information of ${person.name} has already been removed from server`,
+            'error'
+          )
+          return
+        }
+
         notify(
-          `Information of ${person.name} has already been removed from server`,
+          error.response?.data?.error ||
+            `Failed to delete ${person.name}`,
           'error'
         )
       })
