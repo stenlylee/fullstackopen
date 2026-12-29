@@ -8,6 +8,7 @@ Exercises for the Full Stack Open course.
 - `part1/`: courseinfo, unicafe, anecdotes
 - `part2/`: courseinfo, phonebook, countries
 - `part3/phonebook-backend/`: Express + MongoDB phonebook backend (serves the built frontend from `dist/`)
+- `part4/bloglist/`: Blog list backend with users, token authentication, and automated tests
 
 ## Online application
 
@@ -24,6 +25,14 @@ npm run dev
 ```
 
 The backend needs `MONGODB_URI` in a local `.env` file (see `.env.example`).
+
+Part 4 tests:
+
+```bash
+cd part4/bloglist
+npm install
+npm test
+```
 
 For the Part 2 phonebook frontend in development mode:
 
