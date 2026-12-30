@@ -29,6 +29,7 @@ loginRouter.post('/', async (request, response, next) => {
       token,
       username: user.username,
       name: user.name,
+      id: user._id.toString(),
     })
   } catch (error) {
     next(error)

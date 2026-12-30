@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
+    "start:test": "cross-env NODE_ENV=test node index.js",
     "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "mongoose": "^8.11.0"
   },
   "devDependencies": {
-    "supertest": "^7.0.0"
+    "supertest": "^7.0.0",
+    "cross-env": "^7.0.3"
   }
 }

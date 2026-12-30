@@ -9,6 +9,8 @@ Exercises for the Full Stack Open course.
 - `part2/`: courseinfo, phonebook, countries
 - `part3/phonebook-backend/`: Express + MongoDB phonebook backend (serves the built frontend from `dist/`)
 - `part4/bloglist/`: Blog list backend with users, token authentication, and automated tests
+- `part5/bloglist-frontend/`: React frontend for the blog list application (login, routing, styled-components, Vitest tests)
+- `part5/e2e-tests/`: Playwright end-to-end tests for the blog list application
 
 ## Online application
 
@@ -32,6 +34,22 @@ Part 4 tests:
 cd part4/bloglist
 npm install
 npm test
+```
+
+Part 5 frontend unit tests:
+
+```bash
+cd part5/bloglist-frontend
+npm install
+npm test
+```
+
+Part 5 end-to-end tests (requires the Part 4 backend in test mode and the frontend dev server):
+
+```bash
+cd part4/bloglist && npm run start:test
+cd part5/bloglist-frontend && npm run dev
+cd part5/e2e-tests && npm install && npm test
 ```
 
 For the Part 2 phonebook frontend in development mode:
